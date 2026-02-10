@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: lims
+  main:
+    allow-bean-definition-overriding: true
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/mrs?useSSL=false&serverTimezone=UTC
+    username: root
+    password:
+    datasource-class-name: com.mysql.cj.jdbc.Driver
+
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+      show-sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    liquibase-schema: mrs
+
+axon:
+  eventhandling:
+    processors:
+      appointment:
+        mode: tracking
+      default:
+        mode: tracking
+
+  axonserver:
+    enabled: false
+
+
+logging:
+  level:
+    root: INFO              # default logging level
+    org.springframework.web: DEBUG   # logs all web requests
+    org.axonframework: DEBUG          # logs Axon events
+    com.example: DEBUG               # logs your app classes
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
